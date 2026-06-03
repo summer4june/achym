@@ -1,0 +1,122 @@
+.nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 2.5rem;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+
+.nav-overlay * {
+  pointer-events: auto;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: #fff;
+}
+
+.nav-logo svg {
+  width: 32px;
+  height: 28px;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
+  transition: filter 0.3s ease;
+}
+
+.nav-logo:hover svg {
+  filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.9));
+}
+
+.nav-logo span {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.9);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover { color: #fff; }
+.nav-link:hover::after { transform: scaleX(1); }
+
+.nav-link--cta {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #38bdf8;
+  font-weight: 500;
+}
+
+.nav-link--cta:hover { color: #7dd3fc; }
+
+/* Stage indicator dots — bottom-right corner */
+.nav-stage-dots {
+  position: fixed;
+  right: 2.5rem;
+  bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.stage-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  transition: all 0.4s ease;
+}
+
+.stage-dot--active {
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56,189,248,0.8);
+  transform: scale(1.4);
+}
+
+@media (max-width: 600px) {
+  .nav-overlay { padding: 1rem 1.25rem; }
+  .nav-links { gap: 1.25rem; }
+  .nav-stage-dots { right: 1.25rem; bottom: 1.25rem; }
+}

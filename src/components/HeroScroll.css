@@ -1,0 +1,140 @@
+/* ── HeroScroll layout ─────────────────────────────────────────── */
+
+.hero-scroll-root {
+  position: relative;
+  width: 100%;
+}
+
+/* Fixed canvas takes the full viewport — no layout shift */
+.hero-canvas-wrapper {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+}
+
+/* 1000vh spacer — doubles the scroll distance for slower, subtler transitions */
+.hero-scroll-spacer {
+  height: 1000vh;
+  pointer-events: none;
+}
+
+/* ── Stage 3 building click overlay ────────────────────────────── */
+.hero-click-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6vh;
+}
+
+.hero-click-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(5, 8, 20, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(56,189,248,0.25);
+  border-radius: 99px;
+  padding: 0.65rem 1.4rem;
+  animation: hint-float 2.5s ease-in-out infinite;
+  transition: opacity 0.3s;
+}
+
+@keyframes hint-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ── Details section ────────────────────────────────────────────── */
+.details-section {
+  position: relative;
+  z-index: 10;
+  background: #030712;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2.5rem;
+}
+
+.details-inner {
+  max-width: 720px;
+  width: 100%;
+}
+
+.details-overline {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  margin: 0 0 1rem;
+}
+
+.details-title {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+.details-body {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.45);
+  margin: 0 0 3rem;
+  max-width: 540px;
+}
+
+.details-stats {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.details-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.details-stat__value {
+  font-family: 'Inter', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.details-stat__label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+}
+
+@media (max-width: 600px) {
+  .details-section { padding: 4rem 1.25rem; }
+  .details-stats { gap: 2rem; }
+}

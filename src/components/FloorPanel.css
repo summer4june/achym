@@ -1,0 +1,204 @@
+.floor-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(400px, 92vw);
+  background: rgba(5, 8, 20, 0.92);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border-left: 1px solid rgba(255,255,255,0.07);
+  z-index: 200;
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transform: translateX(100%);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+  overflow-y: auto;
+}
+
+.floor-panel--open {
+  transform: translateX(0);
+  box-shadow: -24px 0 80px rgba(0,0,0,0.6);
+}
+
+.floor-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.floor-panel__overline {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  margin: 0 0 0.35rem;
+}
+
+.floor-panel__title {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.floor-panel__close {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: rgba(255,255,255,0.5);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.floor-panel__close:hover {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+}
+
+.floor-panel__subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.floor-panel__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.floor-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.25s ease;
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+.floor-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(56,189,248,0.08), rgba(129,140,248,0.04));
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.floor-item:hover {
+  border-color: rgba(56,189,248,0.25);
+  transform: translateX(-4px);
+}
+
+.floor-item:hover::before { opacity: 1; }
+
+.floor-item--active {
+  border-color: rgba(56,189,248,0.5);
+  background: rgba(56,189,248,0.07);
+}
+
+.floor-item--active::before { opacity: 1; }
+
+.floor-item__indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.floor-item--active .floor-item__indicator {
+  background: #38bdf8;
+  box-shadow: 0 0 10px rgba(56,189,248,0.8);
+}
+
+.floor-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.floor-item__label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+}
+
+.floor-item--active .floor-item__label { color: #fff; }
+
+.floor-item__area {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.04em;
+}
+
+.floor-item__arrow {
+  color: rgba(255,255,255,0.2);
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.floor-item:hover .floor-item__arrow,
+.floor-item--active .floor-item__arrow {
+  color: #38bdf8;
+  transform: translateX(3px);
+}
+
+.floor-panel__footer {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.floor-panel__tag {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.3);
+}
+
+.floor-panel__tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34,197,94,0.8);
+  animation: pulse-green 2s ease-in-out infinite;
+}
+
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.85); }
+}
