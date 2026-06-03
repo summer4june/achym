@@ -116,14 +116,18 @@ const Scene: React.FC<SceneProps> = ({
   const floorOpacity = remap(p, 0.15, 0.22, 1, 0);
   const floorVisible = p < 0.24;
 
-  // Building (focused tower): fades in during Stage 1→2, out again in Stage 4
-  // (city model takes over at Stage 4 with full pullback)
-  const buildingOpacity = remap(p, 0.18, 0.28, 0, 1);
-  const buildingVisible = p > 0.17;
+  // Building (focused tower): fades in during Stage 1→2, out in Stage 4
+  let buildingOpacity = 1;
+  if (p < 0.28) {
+    buildingOpacity = remap(p, 0.18, 0.28, 0, 1);
+  } else if (p > 0.75) {
+    buildingOpacity = remap(p, 0.75, 0.82, 1, 0); // crossfade to city
+  }
+  const buildingVisible = p > 0.17 && p < 0.85;
 
-  // City (full building.glb wide view): fades in during Stage 4 (0.75→0.88)
-  const cityOpacity = remap(p, 0.75, 0.88, 0, 1);
-  const cityVisible = p > 0.73;
+  // City (Stage 4 only): fades in rapidly right at the end
+  const cityOpacity = remap(p, 0.75, 0.82, 0, 1);
+  const cityVisible = p > 0.74;
 
   // Night blend: ramps up through Stage 4
   const nightBlend = nightBlendProp;
@@ -173,6 +177,7 @@ const Scene: React.FC<SceneProps> = ({
               opacity={Math.max(0, buildingOpacity)}
               selectedFloor={selectedFloor}
               nightBlend={Math.max(0, nightBlend)}
+              scale={0.173}
             />
           </Suspense>
           {/* City wide view: same building.glb, camera pulled far back */}
@@ -202,7 +207,7 @@ const Scene: React.FC<SceneProps> = ({
           maxPolarAngle={Math.PI / 1.7} // Allow low heroic angles
           dampingFactor={0.08}
           enableDamping
-          target={[0, 50, 0]}
+          target={[0, 9, 0]}
         />
       )}
 

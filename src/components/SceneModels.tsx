@@ -90,6 +90,7 @@ interface BuildingModelProps {
   opacity: number;
   selectedFloor: number;
   nightBlend: number;
+  scale?: number;
 }
 
 export const BuildingModel: React.FC<BuildingModelProps> = ({
@@ -98,6 +99,7 @@ export const BuildingModel: React.FC<BuildingModelProps> = ({
   opacity,
   selectedFloor,
   nightBlend,
+  scale = 1,
 }) => {
   const { scene } = useGLTF(url);
   const groupRef = useRef<THREE.Group>(null);
@@ -150,7 +152,7 @@ export const BuildingModel: React.FC<BuildingModelProps> = ({
   });
 
   return (
-    <group ref={groupRef} visible={visible}>
+    <group ref={groupRef} visible={visible} scale={scale}>
       <primitive object={cloned} />
     </group>
   );

@@ -41,11 +41,11 @@ export const CAMERA_KEYFRAMES: CameraKeyframe[] = [
   },
 
   // ── Stage 2: 20–45% ─────────────────────────────────────────────
-  // Switch to building-middle.glb. This model is huge (90 units tall).
+  // Switch to building-middle.glb. We have scaled it down (0.173) to match the city.
   // Dramatic low-angle shot from the ground up.
   {
-    position: [20, 8, 70],
-    target: [0, 40, 0],
+    position: [3, 1.5, 12],
+    target: [0, 7, 0],
     fov: 45,
     orthographic: false,
   },
@@ -53,8 +53,8 @@ export const CAMERA_KEYFRAMES: CameraKeyframe[] = [
   // ── Stage 3: 45–75% ─────────────────────────────────────────────
   // Pull back and rise slightly for an architectural mid-level view of the tower.
   {
-    position: [70, 35, 130],
-    target: [0, 50, 0],
+    position: [12, 6, 22],
+    target: [0, 9, 0],
     fov: 50,
     orthographic: false,
   },
