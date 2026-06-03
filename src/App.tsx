@@ -15,7 +15,7 @@ const App: React.FC = () => {
   return (
     <HeroScroll
       floorGlbUrl="/models/floor.glb"
-      buildingGlbUrl="/models/building.glb"
+      buildingGlbUrl="/models/building-middle.glb"
       cityGlbUrl="/models/building.glb"
     />
   );

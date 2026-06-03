@@ -202,7 +202,7 @@ const Scene: React.FC<SceneProps> = ({
           maxPolarAngle={Math.PI / 1.7} // Allow low heroic angles
           dampingFactor={0.08}
           enableDamping
-          target={[0, 9, 0]}
+          target={[0, 50, 0]}
         />
       )}
 

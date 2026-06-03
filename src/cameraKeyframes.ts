@@ -41,21 +41,20 @@ export const CAMERA_KEYFRAMES: CameraKeyframe[] = [
   },
 
   // ── Stage 2: 20–45% ─────────────────────────────────────────────
-  // Switch to building.glb. Dramatic low-angle shot from the ground up,
-  // focusing intensely on the central tower rather than the whole city.
+  // Switch to building-middle.glb. This model is huge (90 units tall).
+  // Dramatic low-angle shot from the ground up.
   {
-    position: [3, 1.5, 12],
-    target: [0, 7, 0],
-    fov: 45, // tight FOV isolates the building
+    position: [20, 8, 70],
+    target: [0, 40, 0],
+    fov: 45,
     orthographic: false,
   },
 
   // ── Stage 3: 45–75% ─────────────────────────────────────────────
-  // Pull back and rise slightly for an architectural mid-level view.
-  // Still maintaining a heroic angle, avoiding the "top down" feel.
+  // Pull back and rise slightly for an architectural mid-level view of the tower.
   {
-    position: [12, 6, 22],
-    target: [0, 9, 0],
+    position: [70, 35, 130],
+    target: [0, 50, 0],
     fov: 50,
     orthographic: false,
   },

@@ -60,5 +60,9 @@ function getGLBBBox(filepath) {
   console.log(`    Depth (Z):  ${(minZ - ctrZ).toFixed(2)} to ${(maxZ - ctrZ).toFixed(2)}`);
 }
 
-getGLBBBox('/Users/Vikas/Desktop/achym/public/models/building.glb');
-getGLBBBox('/Users/Vikas/Desktop/achym/public/models/floor.glb');
+if (process.argv[2]) {
+  getGLBBBox(process.argv[2]);
+} else {
+  getGLBBBox('/Users/Vikas/Desktop/achym/public/models/building.glb');
+  getGLBBBox('/Users/Vikas/Desktop/achym/public/models/floor.glb');
+}
